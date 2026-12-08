@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQUILIBRIUM - Review & Feedback</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index-style.css">
+    <link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+
+    <div class="feedback-container">
+
+        <nav class="nav-bar">
+            <a href="index.html" class="back-link">← Back to Main Menu</a>
+        </nav>
+
+        <header>
+            <h1>Review & Feedback</h1>
+            <p>Share Your Experience With EQUILIBRIUM</p>
+        </header>
+
+        <!-- Success Banner (shown after submit) -->
+        <div id="successBanner">
+            <h3>✓ Feedback Submitted</h3>
+            <p>Thank you for your review. Your feedback helps improve the EQUILIBRIUM prototype.</p>
+        </div>
+
+        <!-- Feedback Submission Form -->
+        <section class="feedback-card">
+            <div class="form-title">Submit Your Review</div>
+            <p class="form-desc">All fields are optional. Your honest feedback is appreciated.</p>
+
+            <form id="feedbackForm">
+
+                <div class="field-group">
+                    <label class="field-label" for="nameInput">Name (Optional)</label>
+                    <input type="text" id="nameInput" class="text-input" placeholder="Your name or leave blank for Anonymous">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Overall Rating</label>
+                    <div class="rating-row" id="starRating">
+                        <button type="button" class="star-btn" data-val="1">★</button>
+                        <button type="button" class="star-btn" data-val="2">★</button>
+                        <button type="button" class="star-btn" data-val="3">★</button>
+                        <button type="button" class="star-btn" data-val="4">★</button>
+                        <button type="button" class="star-btn" data-val="5">★</button>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="commentInput">Your Feedback</label>
+                    <textarea id="commentInput" class="text-area" placeholder="Share your thoughts on the AR experience, trait assessment, response lab, or anything else..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Feedback</button>
+            </form>
+        </section>
+
+        <!-- Submitted Reviews Section (starts empty) -->
+        <section class="feedback-card">
+            <div class="reviews-title form-title">Submitted Reviews</div>
+
+            <div id="reviewsFeed">
+                <div class="empty-feed" id="emptyState">
+                    <div class="empty-feed-icon">📝</div>
+                    <p>No reviews yet. Be the first to share your feedback!</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <strong>EQUILIBRIUM • Final Year Project Prototype</strong><br>
+            Mohamad Aiman Bin Azrie (BI23110399) • Supervisor: Miss Annecia Yoag<br>
+            Faculty of Computing and Informatics • Universiti Malaysia Sabah, Labuan International Campus 2026
+        </footer>
+
+    </div>
+
+    <script src="feedback.js"></script>
+
+</body>
+</html>

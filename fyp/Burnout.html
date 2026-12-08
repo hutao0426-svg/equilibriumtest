@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-condition="burnout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>EQUILIBRIUM - Burnout AR Demonstration</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="ar-ui.js" defer></script>
+    <script type="module" src="Burnout.js"></script>
+</head>
+<body>
+
+    <!-- 1. Centered Modal Introduction Popup -->
+    <div id="introModal">
+        <div class="intro-card">
+            <div class="intro-badge-row">
+                <span class="intro-sdg-tag">UN SDG 3 • Good Health</span>
+                <span class="intro-brand-caption">Web AR</span>
+            </div>
+            <h2>Workplace Burnout</h2>
+            <p>
+                Explore how burnout can show up at work and practice responding to a colleague who is struggling.
+            </p>
+            <ul>
+                <li><strong>Step 1:</strong> Recognize three signs in a short knowledge check</li>
+                <li><strong>Step 2:</strong> Compare responses in the Response Lab</li>
+            </ul>
+            <button class="dismiss-btn" id="startArBtn" type="button" data-ar-mode="surface">Start surface tracking</button>
+            <p id="arStartStatus" class="ar-start-status" role="status"></p>
+        </div>
+    </div>
+
+    <!-- Burnout guide -->
+    <div id="videoModal" role="dialog" aria-modal="true" aria-labelledby="burnoutGuideTitle">
+        <div class="video-card">
+            <div class="video-header">
+                <h2 class="video-title" id="burnoutGuideTitle">Recognizing workplace burnout</h2>
+                <button class="video-close-x" id="closeVideoX" title="Close guide" aria-label="Close guide">×</button>
+            </div>
+            <div class="ar-guide-copy">
+                <p>Burnout can develop when workplace stress continues without being adequately addressed. The WHO describes three dimensions:</p>
+                <ul>
+                    <li><strong>Exhaustion:</strong> feeling persistently drained by work.</li>
+                    <li><strong>Mental distance:</strong> feeling detached from work or increasingly cynical about it.</li>
+                    <li><strong>Reduced professional efficacy:</strong> feeling less effective at work.</li>
+                </ul>
+                <p>This activity uses a fictional workplace scenario. <a href="https://www.who.int/news-room/detail/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases" target="_blank" rel="noopener">Read the WHO overview</a>.</p>
+            </div>
+            <button class="video-dismiss-btn" id="dismissVideoBtn">Continue to AR →</button>
+        </div>
+    </div>
+
+    <!-- 2. Compact Top Navigation HUD -->
+    <header id="topNav">
+        <div class="nav-left">
+            <a href="index.html" class="nav-back-btn" title="Return to Main Menu">← Menu</a>
+            <span class="nav-brand-title">EQUILIBRIUM</span>
+            <button class="nav-back-btn ar-exit-btn" id="exitArBtn" type="button" hidden>Exit AR</button>
+        </div>
+
+        <div class="nav-right">
+            <div id="trackingPill" title="AR tracking status">
+                <span class="status-dot"></span>
+                <span id="trackingStatusText">AR ready</span>
+            </div>
+
+            <button id="soundToggleBtn" class="nav-icon-btn" title="Toggle Audio / Voice">🔊</button>
+            <button id="resetViewBtn" class="nav-icon-btn" title="Reset 3D Scene View">↺</button>
+            <button id="videoPromptBtn" class="nav-icon-btn" title="Read Burnout Guide" aria-label="Read Burnout Guide">📖</button>
+            <button id="helpBtn" class="nav-icon-btn" title="Open Information Guide">ℹ</button>
+            <a href="feedback.html" class="nav-icon-btn" title="Leave Review / Feedback">⭐</a>
+        </div>
+    </header>
+
+    <p id="arPlacementStatus" class="ar-placement-status" role="status" hidden></p>
+
+    <!-- 3. Slim Floating Dialogue Card -->
+    <section id="dialogueCard">
+        <div class="dialogue-meta-row">
+            <div class="dialogue-speaker-tag">
+                <span>👤</span>
+                <span id="speakerLabel">Avatar Thought</span>
+            </div>
+            <div class="dock-heading">
+                <div class="soundwave" id="soundwaveVisualizer">
+                    <span class="soundwave-bar"></span>
+                    <span class="soundwave-bar"></span>
+                    <span class="soundwave-bar"></span>
+                </div>
+                <span class="dialogue-mood-pill" id="avatarMoodPill">Drained</span>
+            </div>
+        </div>
+
+        <div id="thoughtBubble">
+            Start AR to place the scene.
+        </div>
+
+        <div class="dialogue-footer-actions">
+            <span class="dialogue-hint-text">Tap to listen 🔊</span>
+            <button class="dialogue-btn-pill" id="nextThoughtBtnQuick">↻ Next</button>
+        </div>
+    </section>
+
+    <!-- 3b. Floating Circular Tap-and-Hold Prompt -->
+    <div id="arActionBar">
+        <button id="arPrimaryActionBtn" class="ar-hold-circle" title="Tap or hold for a short pause" aria-label="Start a short pause">
+            <svg class="ar-circle-svg" viewBox="0 0 80 80">
+                <circle class="ar-circle-track" cx="40" cy="40" r="35"></circle>
+                <circle class="ar-circle-progress" id="breathCircleProgress" cx="40" cy="40" r="35"></circle>
+            </svg>
+            <div class="ar-circle-inner">
+                <span class="ar-circle-icon">🌬️</span>
+                <span class="ar-circle-text" id="arPrimaryActionLabel">Hold</span>
+            </div>
+        </button>
+        <button id="orbProgressPill" class="ar-orb-badge" title="Reset the three burnout signs" aria-label="Reset burnout signs">
+            ✨ 0/3
+        </button>
+    </div>
+
+    <!-- 4. Streamlined Bottom Interactive Dock -->
+    <main id="ui-panel">
+
+        <div class="dock-header-bar" id="dockToggleBtn" title="Collapse / Expand">
+            <span class="dock-header-title" id="dockHeaderTitle">📋 Step 1: Quick Check</span>
+            <span class="dock-toggle-arrow" id="dockToggleArrow">▼</span>
+        </div>
+
+        <!-- Step 1: Assessment -->
+        <div id="questionnairePanel"></div>
+
+        <!-- Step 2: Response Lab -->
+        <div id="responseLabArea">
+            <div id="choices"></div>
+
+            <button id="reviewAssessmentBtn">
+                📋 View Summary
+            </button>
+
+            <a href="feedback.html" id="goToReviewBtn">
+                ⭐ Leave a Review / Feedback
+            </a>
+        </div>
+
+        <!-- Impact Analysis Panel -->
+        <div id="impactPanel">
+            <div class="impact-header-row">
+                <div class="impact-strategy-title" id="impactStrategyTitle">
+                    <span>💚</span> Listen and Validate
+                </div>
+                <span class="card-badge badge-support" id="impactBadge">Support</span>
+            </div>
+
+            <p class="impact-score-note">Illustrative ratings for this scenario</p>
+
+            <div class="gauges-container">
+                <div class="gauge-item">
+                    <div class="gauge-label-row">
+                        <span class="gauge-label-positive">Support</span>
+                        <span id="safetyPercent">95%</span>
+                    </div>
+                    <div class="gauge-bar-track">
+                        <div class="gauge-bar-fill fill-safety" id="safetyBar"></div>
+                    </div>
+                </div>
+
+                <div class="gauge-item">
+                    <div class="gauge-label-row">
+                        <span class="gauge-label-negative">Pressure</span>
+                        <span id="pressurePercent">10%</span>
+                    </div>
+                    <div class="gauge-bar-track">
+                        <div class="gauge-bar-fill fill-pressure" id="pressureBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="impact-body-card" id="impactText"></div>
+
+            <div class="impact-actions-grid">
+                <button class="impact-primary-btn" id="returnBtn">
+                    <span>←</span> Back
+                </button>
+                <button class="impact-secondary-btn" id="replayVoiceBtn">
+                    <span>🔊</span> Replay
+                </button>
+            </div>
+        </div>
+
+        <div id="infoPanel">
+            Waiting for AR to start.
+        </div>
+
+    </main>
+
+</body>
+</html>
